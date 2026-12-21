@@ -4,6 +4,8 @@
    District Doctor Database Management System
 ========================================= */
 
+"use strict";
+
 document.addEventListener("DOMContentLoaded", () => {
 
     console.log("DDDMS application loaded successfully.");
@@ -13,11 +15,27 @@ document.addEventListener("DOMContentLoaded", () => {
     const menuToggle = document.querySelector(".menu-toggle");
     const navigation = document.querySelector(".navigation");
 
+    function closeNavigation() {
+
+        if (!menuToggle || !navigation) {
+            return;
+        }
+
+        navigation.classList.remove("active");
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+    }
+
     if (menuToggle && navigation) {
 
         menuToggle.setAttribute("aria-expanded", "false");
 
-        menuToggle.addEventListener("click", () => {
+        menuToggle.addEventListener("click", (event) => {
+
+            event.stopPropagation();
 
             const isOpen = navigation.classList.toggle("active");
 
@@ -25,27 +43,19 @@ document.addEventListener("DOMContentLoaded", () => {
                 "aria-expanded",
                 String(isOpen)
             );
-
         });
 
-        // Close menu after clicking a navigation link
+        // Close navigation after selecting a link
 
         navigation.querySelectorAll("a").forEach(link => {
 
             link.addEventListener("click", () => {
-
-                navigation.classList.remove("active");
-
-                menuToggle.setAttribute(
-                    "aria-expanded",
-                    "false"
-                );
-
+                closeNavigation();
             });
 
         });
 
-        // Close menu when clicking outside
+        // Close navigation when clicking outside
 
         document.addEventListener("click", event => {
 
@@ -53,14 +63,17 @@ document.addEventListener("DOMContentLoaded", () => {
                 !navigation.contains(event.target) &&
                 !menuToggle.contains(event.target)
             ) {
+                closeNavigation();
+            }
 
-                navigation.classList.remove("active");
+        });
 
-                menuToggle.setAttribute(
-                    "aria-expanded",
-                    "false"
-                );
+        // Close navigation using Escape key
 
+        document.addEventListener("keydown", event => {
+
+            if (event.key === "Escape") {
+                closeNavigation();
             }
 
         });
@@ -72,7 +85,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const yearElement = document.getElementById("current-year");
 
     if (yearElement) {
+
         yearElement.textContent = new Date().getFullYear();
+
     }
 
     // ---------- Smooth Section Navigation ----------
@@ -87,7 +102,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-            const targetElement = document.querySelector(targetId);
+            const targetElement = document.getElementById(
+                targetId.substring(1)
+            );
 
             if (targetElement) {
 
@@ -97,6 +114,10 @@ document.addEventListener("DOMContentLoaded", () => {
                     behavior: "smooth",
                     block: "start"
                 });
+
+                // Update URL hash
+
+                history.replaceState(null, "", targetId);
 
             }
 
@@ -120,5 +141,13 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
     }
+
+    // ---------- External Link Protection ----------
+
+    document.querySelectorAll('a[target="_blank"]').forEach(link => {
+
+        link.setAttribute("rel", "noopener noreferrer");
+
+    });
 
 });
