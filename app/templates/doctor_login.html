@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Doctor Login | DDDMS</title>
+
+    <meta name="description"
+        content="Secure doctor login portal for District Doctor Database Management System.">
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/doctor.css') }}">
+
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="doctor-header">
+
+        <div class="header-container">
+
+            <a href="/" class="doctor-logo">
+                DDDMS
+            </a>
+
+            <span class="header-label">
+                MEDICAL PROFESSIONAL PORTAL
+            </span>
+
+            <a href="/" class="back-link">
+                Back to Home
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- Main Login Section -->
+    <main class="doctor-login-container">
+
+        <section class="doctor-login-card">
+
+
+            <!-- Doctor Portal Heading -->
+            <div class="doctor-heading">
+
+                <div class="doctor-icon">
+                    <span>+</span>
+                </div>
+
+                <span class="doctor-label">
+                    DOCTOR PORTAL
+                </span>
+
+                <h1>Welcome, Doctor</h1>
+
+                <p>
+                    Access your professional dashboard
+                    and manage patient appointments.
+                </p>
+
+            </div>
+
+
+            <!-- Error Message -->
+            {% if error %}
+
+            <div class="doctor-error" role="alert">
+                {{ error }}
+            </div>
+
+            {% endif %}
+
+
+            <!-- Login Form -->
+            <form action="{{ url_for('auth.login') }}"
+                method="POST">
+
+                <input
+                    type="hidden"
+                    name="role"
+                    value="doctor">
+
+
+                <div class="doctor-form-group">
+
+                    <label for="email">
+                        Registered Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your registered email"
+                        autocomplete="email"
+                        required>
+
+                </div>
+
+
+                <div class="doctor-form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required>
+
+                </div>
+
+
+                <div class="doctor-form-options">
+
+                    <a href="#" class="doctor-forgot-link">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+
+                <button type="submit" class="doctor-login-button">
+                    Sign In to Doctor Portal
+                </button>
+
+            </form>
+
+
+            <!-- Information -->
+            <div class="doctor-information">
+
+                <div class="information-divider"></div>
+
+                <p>
+                    Authorized medical professionals only.
+                </p>
+
+                <p class="security-text">
+                    Please keep your login credentials confidential.
+                </p>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="doctor-footer">
+
+        <p>
+            &copy; <span id="current-year"></span>
+            DDDMS. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"
+        defer>
+    </script>
+
+</body>
+
+</html>
