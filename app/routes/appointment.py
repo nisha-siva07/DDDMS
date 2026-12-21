@@ -2,6 +2,7 @@
 from datetime import date, datetime
 
 from flask import Blueprint, request, jsonify
+from sqlalchemy.exc import SQLAlchemyError
 
 from app.extensions import db
 from app.models import Appointment, Doctor, Patient
@@ -21,7 +22,19 @@ appointment_bp = Blueprint(
 @appointment_bp.route("/", methods=["POST"])
 def book_appointment():
 
+    if not request.is_json:
+        return jsonify({
+            "status": "error",
+            "message": "JSON data is required."
+        }), 400
+
     data = request.get_json(silent=True) or {}
+
+    if not isinstance(data, dict):
+        return jsonify({
+            "status": "error",
+            "message": "Invalid request data."
+        }), 400
 
     patient_id = data.get("patient_id")
     doctor_id = data.get("doctor_id")
@@ -41,6 +54,68 @@ def book_appointment():
             "message": "Required fields are missing."
         }), 400
 
+    # Validate IDs
+    try:
+        if isinstance(patient_id, bool) or isinstance(doctor_id, bool):
+            raise ValueError
+
+        patient_id = int(patient_id)
+        doctor_id = int(doctor_id)
+
+        if patient_id <= 0 or doctor_id <= 0:
+            raise ValueError
+
+    except (ValueError, TypeError):
+        return jsonify({
+            "status": "error",
+            "message": "Invalid patient or doctor ID."
+        }), 400
+
+    # Validate date and time
+    if not isinstance(appointment_date, str) or not isinstance(
+        appointment_time, str
+    ):
+        return jsonify({
+            "status": "error",
+            "message": "Invalid date or time format."
+        }), 400
+
+    try:
+        booking_date = date.fromisoformat(appointment_date)
+
+        booking_time = datetime.strptime(
+            appointment_time, "%H:%M"
+        ).time()
+
+        if booking_date.isoformat() != appointment_date:
+            raise ValueError
+
+        if booking_time.strftime("%H:%M") != appointment_time:
+            raise ValueError
+
+    except (ValueError, TypeError):
+        return jsonify({
+            "status": "error",
+            "message": "Use YYYY-MM-DD for date and HH:MM for time."
+        }), 400
+
+    # Validate appointment reason
+    if reason is not None and not isinstance(reason, str):
+        return jsonify({
+            "status": "error",
+            "message": "Invalid appointment reason."
+        }), 400
+
+    if isinstance(reason, str):
+        reason = reason.strip() or None
+
+    # Prevent past appointments
+    if booking_date < date.today():
+        return jsonify({
+            "status": "error",
+            "message": "Appointment date cannot be in the past."
+        }), 400
+
     # Validate patient and doctor
     patient = db.session.get(Patient, patient_id)
     doctor = db.session.get(Doctor, doctor_id)
@@ -50,27 +125,6 @@ def book_appointment():
             "status": "error",
             "message": "Invalid patient or unavailable doctor."
         }), 404
-
-    # Validate appointment date and time
-    try:
-        booking_date = date.fromisoformat(appointment_date)
-
-        booking_time = datetime.strptime(
-            appointment_time, "%H:%M"
-        ).time()
-
-    except (ValueError, TypeError):
-        return jsonify({
-            "status": "error",
-            "message": "Invalid date or time format."
-        }), 400
-
-    # Prevent past appointments
-    if booking_date < date.today():
-        return jsonify({
-            "status": "error",
-            "message": "Appointment date cannot be in the past."
-        }), 400
 
     # Check doctor availability
     if not is_doctor_slot_available(
@@ -97,7 +151,7 @@ def book_appointment():
         db.session.add(appointment)
         db.session.commit()
 
-    except Exception:
+    except SQLAlchemyError:
         db.session.rollback()
 
         return jsonify({
@@ -113,7 +167,10 @@ def book_appointment():
 
 
 # Retrieve appointment details
-@appointment_bp.route("/<int:appointment_id>", methods=["GET"])
+@appointment_bp.route(
+    "/<int:appointment_id>",
+    methods=["GET"]
+)
 def get_appointment(appointment_id):
 
     appointment = db.session.get(
