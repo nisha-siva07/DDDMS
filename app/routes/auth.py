@@ -1,14 +1,22 @@
-
 from flask import Blueprint, request, jsonify
-from werkzeug.security import generate_password_hash, check_password_hash
+from sqlalchemy.exc import IntegrityError
 
 from app.extensions import db
-from app.models import User
+from app.services.auth_service import (
+    get_user_by_email,
+    create_user,
+    verify_user_password
+)
 
 
-auth_bp = Blueprint("auth", __name__, url_prefix="/auth")
+auth_bp = Blueprint(
+    "auth",
+    __name__,
+    url_prefix="/auth"
+)
 
 
+# User registration
 @auth_bp.route("/register", methods=["POST"])
 def register():
 
@@ -20,36 +28,45 @@ def register():
 
     if not full_name or not email or not password:
         return jsonify({
-            "error": "All fields are required."
+            "status": "error",
+            "message": "All fields are required."
         }), 400
 
     if len(password) < 8:
         return jsonify({
-            "error": "Password must contain at least 8 characters."
+            "status": "error",
+            "message": "Password must contain at least 8 characters."
         }), 400
 
-    existing_user = User.query.filter_by(email=email).first()
-
-    if existing_user:
+    if get_user_by_email(email):
         return jsonify({
-            "error": "Email already registered."
+            "status": "error",
+            "message": "Email already registered."
         }), 409
 
-    user = User(
-        full_name=full_name,
-        email=email,
-        password_hash=generate_password_hash(password),
-        role="patient"
-    )
+    try:
+        user = create_user(
+            full_name,
+            email,
+            password
+        )
 
-    db.session.add(user)
-    db.session.commit()
+    except IntegrityError:
+        db.session.rollback()
+
+        return jsonify({
+            "status": "error",
+            "message": "Email already registered."
+        }), 409
 
     return jsonify({
-        "message": "Registration successful."
+        "status": "success",
+        "message": "Registration successful.",
+        "user_id": user.id
     }), 201
 
 
+# User login
 @auth_bp.route("/login", methods=["POST"])
 def login():
 
@@ -58,16 +75,16 @@ def login():
     email = data.get("email", "").strip().lower()
     password = data.get("password", "")
 
-    user = User.query.filter_by(email=email).first()
+    user = get_user_by_email(email)
 
-    if not user or not check_password_hash(
-        user.password_hash, password
-    ):
+    if not user or not verify_user_password(user, password):
         return jsonify({
-            "error": "Invalid email or password."
+            "status": "error",
+            "message": "Invalid email or password."
         }), 401
 
     return jsonify({
+        "status": "success",
         "message": "Login successful.",
         "user": {
             "id": user.id,
