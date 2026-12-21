@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Patient Login | DDDMS</title>
+
+    <meta name="description"
+        content="Secure patient login portal for District Doctor Database Management System.">
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/patient.css') }}">
+
+</head>
+
+<body>
+
+    <!-- Main Header -->
+    <header class="patient-header">
+
+        <div class="header-container">
+
+            <a href="/" class="logo">
+                DDDMS
+            </a>
+
+            <a href="/" class="back-link">
+                Back to Home
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- Patient Login Section -->
+    <main class="login-container">
+
+        <section class="login-card">
+
+            <!-- Welcome Section -->
+            <div class="login-heading">
+
+                <span class="portal-label">
+                    PATIENT PORTAL
+                </span>
+
+                <h1>Welcome Back!</h1>
+
+                <p>
+                    Sign in to manage your healthcare
+                    and appointments.
+                </p>
+
+            </div>
+
+
+            <!-- Error Message -->
+            {% if error %}
+
+            <div class="error-message" role="alert">
+                {{ error }}
+            </div>
+
+            {% endif %}
+
+
+            <!-- Login Form -->
+            <form action="{{ url_for('auth.login') }}"
+                method="POST">
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required>
+
+                </div>
+
+
+                <input
+                    type="hidden"
+                    name="role"
+                    value="patient">
+
+
+                <div class="form-options">
+
+                    <a href="#" class="forgot-link">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+
+                <button type="submit" class="login-button">
+                    Sign In
+                </button>
+
+            </form>
+
+
+            <!-- Registration Link -->
+            <div class="register-section">
+
+                <p>
+                    Don't have an account?
+                    <a href="{{ url_for('auth.register_page') }}">
+                        Create Account
+                    </a>
+                </p>
+
+            </div>
+
+
+            <!-- Security Information -->
+            <div class="security-note">
+
+                <p>
+                    Your healthcare information is
+                    protected by secure authentication.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="patient-footer">
+
+        <p>
+            &copy; <span id="current-year"></span>
+            DDDMS. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"
+        defer>
+    </script>
+
+</body>
+
+</html>
