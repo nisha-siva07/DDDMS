@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DDDMS | Doctor Management System</title>
+
+    <meta name="description"
+        content="DDDMS - District Doctor Database Management System">
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="container">
+        <nav>
+            <h2>DDDMS</h2>
+
+            <div class="navigation">
+                <a href="/">Home</a>
+                <a href="#about">About</a>
+                <a href="#features">Features</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <button class="menu-toggle" aria-label="Toggle navigation">
+                ☰
+            </button>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero container">
+
+            <div class="hero-content">
+
+                <h1>District Doctor Database Management System</h1>
+
+                <p>
+                    A centralized healthcare management platform
+                    designed to simplify doctor discovery,
+                    patient management and appointment scheduling.
+                </p>
+
+                <a href="#features" class="btn">
+                    Explore Features
+                </a>
+
+            </div>
+
+        </section>
+
+        <section id="about" class="container">
+
+            <h2>About DDDMS</h2>
+
+            <p>
+                DDDMS is a web-based healthcare management system
+                developed to organize doctor information,
+                maintain patient profiles and manage medical
+                appointments efficiently.
+            </p>
+
+        </section>
+
+        <section id="features" class="container">
+
+            <h2>Our Features</h2>
+
+            <div class="feature-grid">
+
+                <div class="card">
+                    <h3>Doctor Management</h3>
+                    <p>
+                        Organize doctor profiles,
+                        qualifications and specializations.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Patient Management</h3>
+                    <p>
+                        Maintain patient profile information
+                        in a centralized database.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Appointment Scheduling</h3>
+                    <p>
+                        Manage appointment bookings
+                        between doctors and patients.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Review Management</h3>
+                    <p>
+                        Collect patient feedback
+                        and doctor ratings.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer id="contact" class="container">
+
+        <p>
+            &copy; <span id="current-year"></span>
+            DDDMS. All rights reserved.
+        </p>
+
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>
