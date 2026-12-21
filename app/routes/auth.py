@@ -1,7 +1,18 @@
-from flask import Blueprint, request, jsonify
+
+from flask import (
+    Blueprint,
+    request,
+    jsonify,
+    render_template,
+    redirect,
+    url_for,
+    session
+)
+
 from sqlalchemy.exc import IntegrityError
 
 from app.extensions import db
+
 from app.services.auth_service import (
     get_user_by_email,
     create_user,
@@ -16,7 +27,39 @@ auth_bp = Blueprint(
 )
 
 
-# User registration
+# Available user roles
+VALID_ROLES = {
+    "patient",
+    "doctor",
+    "admin"
+}
+
+
+# Login template mapping
+LOGIN_TEMPLATES = {
+    "patient": "patient_login.html",
+    "doctor": "doctor_login.html",
+    "admin": "admin_login.html"
+}
+
+
+# Display login pages
+@auth_bp.route("/login/<role>", methods=["GET"])
+def login_page(role):
+
+    role = role.lower()
+
+    if role not in VALID_ROLES:
+        return "Login page not found.", 404
+
+    return render_template(
+        LOGIN_TEMPLATES[role],
+        role=role,
+        error=None
+    )
+
+
+# User registration API
 @auth_bp.route("/register", methods=["POST"])
 def register():
 
@@ -45,6 +88,7 @@ def register():
         }), 409
 
     try:
+
         user = create_user(
             full_name,
             email,
@@ -52,6 +96,7 @@ def register():
         )
 
     except IntegrityError:
+
         db.session.rollback()
 
         return jsonify({
@@ -70,26 +115,113 @@ def register():
 @auth_bp.route("/login", methods=["POST"])
 def login():
 
-    data = request.get_json(silent=True) or {}
+    is_json = request.is_json
+
+    if is_json:
+        data = request.get_json(silent=True) or {}
+    else:
+        data = request.form
 
     email = data.get("email", "").strip().lower()
     password = data.get("password", "")
+    requested_role = data.get("role", "").strip().lower()
 
+    # Validate input
+    if not email or not password:
+
+        message = "Email and password are required."
+
+        if is_json:
+            return jsonify({
+                "status": "error",
+                "message": message
+            }), 400
+
+        return redirect(url_for("auth.login_page", role=requested_role))
+
+
+    # Retrieve user
     user = get_user_by_email(email)
 
+    # Verify credentials
     if not user or not verify_user_password(user, password):
-        return jsonify({
-            "status": "error",
-            "message": "Invalid email or password."
-        }), 401
 
-    return jsonify({
-        "status": "success",
-        "message": "Login successful.",
-        "user": {
-            "id": user.id,
-            "full_name": user.full_name,
-            "email": user.email,
-            "role": user.role
-        }
-    }), 200
+        message = "Invalid email or password."
+
+        if is_json:
+            return jsonify({
+                "status": "error",
+                "message": message
+            }), 401
+
+        if requested_role in LOGIN_TEMPLATES:
+            return render_template(
+                LOGIN_TEMPLATES[requested_role],
+                role=requested_role,
+                error=message
+            ), 401
+
+        return "Invalid login request.", 400
+
+
+    # Verify requested role against database role
+    if requested_role and user.role != requested_role:
+
+        message = "Invalid email or password."
+
+        if is_json:
+            return jsonify({
+                "status": "error",
+                "message": message
+            }), 401
+
+        if requested_role in LOGIN_TEMPLATES:
+            return render_template(
+                LOGIN_TEMPLATES[requested_role],
+                role=requested_role,
+                error=message
+            ), 401
+
+        return "Invalid login request.", 400
+
+
+    # Clear previous session
+    session.clear()
+
+    # Store authenticated user information
+    session["user_id"] = user.id
+    session["user_role"] = user.role
+
+
+    # JSON API response
+    if is_json:
+
+        return jsonify({
+            "status": "success",
+            "message": "Login successful.",
+            "user": {
+                "id": user.id,
+                "full_name": user.full_name,
+                "email": user.email,
+                "role": user.role
+            }
+        }), 200
+
+
+    # Temporary redirect until dashboards are implemented
+    return redirect(url_for("home"))
+
+
+# User logout
+@auth_bp.route("/logout", methods=["POST"])
+def logout():
+
+    session.clear()
+
+    if request.is_json:
+        return jsonify({
+            "status": "success",
+            "message": "Logout successful."
+        }), 200
+
+    return redirect(url_for("home"))
