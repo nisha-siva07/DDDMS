@@ -6,10 +6,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>DDDMS | Doctor Management System</title>
+    <title>DDDMS | Healthcare Management System</title>
 
     <meta name="description"
-        content="DDDMS - District Doctor Database Management System">
+        content="District Doctor Database Management System - A centralized platform for doctor management, patient services and appointment scheduling.">
+
+    <meta name="theme-color" content="#2563eb">
 
     <link rel="stylesheet"
         href="{{ url_for('static', filename='css/style.css') }}">
@@ -17,113 +19,199 @@
 
 <body>
 
-    <header class="container">
-        <nav>
-            <h2>DDDMS</h2>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="/" class="logo">DDDMS</a>
 
-            <div class="navigation">
-                <a href="/">Home</a>
-                <a href="#about">About</a>
-                <a href="#features">Features</a>
-                <a href="#contact">Contact</a>
-            </div>
+                <div class="navigation">
+                    <a href="/">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#features">Features</a>
+                    <a href="#portals">Portals</a>
+                    <a href="#contact">Contact</a>
+                </div>
 
-            <button class="menu-toggle" aria-label="Toggle navigation">
-                ☰
-            </button>
-        </nav>
+                <button class="menu-toggle"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+                    ☰
+                </button>
+            </nav>
+        </div>
     </header>
 
     <main>
 
-        <section class="hero container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
 
-            <div class="hero-content">
+                    <h1>
+                        District Doctor Database
+                        Management System
+                    </h1>
 
-                <h1>District Doctor Database Management System</h1>
+                    <p>
+                        A centralized healthcare management
+                        platform designed to simplify doctor
+                        discovery, patient management and
+                        appointment scheduling.
+                    </p>
+
+                    <a href="#portals" class="btn">
+                        Explore Portals
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <div class="container">
+
+                <h2>About DDDMS</h2>
 
                 <p>
-                    A centralized healthcare management platform
-                    designed to simplify doctor discovery,
-                    patient management and appointment scheduling.
+                    DDDMS is a web-based healthcare management
+                    system developed to organize doctor
+                    information, maintain patient profiles
+                    and manage medical appointments efficiently.
+                    It provides a centralized platform for
+                    patients, doctors and administrators.
                 </p>
 
-                <a href="#features" class="btn">
-                    Explore Features
-                </a>
-
             </div>
-
         </section>
 
-        <section id="about" class="container">
+        <!-- Features Section -->
+        <section id="features">
+            <div class="container">
 
-            <h2>About DDDMS</h2>
+                <h2>Our Features</h2>
 
-            <p>
-                DDDMS is a web-based healthcare management system
-                developed to organize doctor information,
-                maintain patient profiles and manage medical
-                appointments efficiently.
-            </p>
+                <div class="feature-grid">
 
-        </section>
+                    <div class="card">
+                        <h3>Doctor Management</h3>
+                        <p>
+                            Organize doctor profiles,
+                            qualifications, availability
+                            and specializations.
+                        </p>
+                    </div>
 
-        <section id="features" class="container">
+                    <div class="card">
+                        <h3>Patient Management</h3>
+                        <p>
+                            Maintain patient profiles
+                            and personal information
+                            securely.
+                        </p>
+                    </div>
 
-            <h2>Our Features</h2>
+                    <div class="card">
+                        <h3>Appointment Scheduling</h3>
+                        <p>
+                            Book and manage appointments
+                            between patients and doctors.
+                        </p>
+                    </div>
 
-            <div class="feature-grid">
+                    <div class="card">
+                        <h3>Review Management</h3>
+                        <p>
+                            Collect patient feedback
+                            and maintain doctor ratings.
+                        </p>
+                    </div>
 
-                <div class="card">
-                    <h3>Doctor Management</h3>
-                    <p>
-                        Organize doctor profiles,
-                        qualifications and specializations.
-                    </p>
-                </div>
-
-                <div class="card">
-                    <h3>Patient Management</h3>
-                    <p>
-                        Maintain patient profile information
-                        in a centralized database.
-                    </p>
-                </div>
-
-                <div class="card">
-                    <h3>Appointment Scheduling</h3>
-                    <p>
-                        Manage appointment bookings
-                        between doctors and patients.
-                    </p>
-                </div>
-
-                <div class="card">
-                    <h3>Review Management</h3>
-                    <p>
-                        Collect patient feedback
-                        and doctor ratings.
-                    </p>
                 </div>
 
             </div>
+        </section>
 
+        <!-- Portal Section -->
+        <section id="portals">
+            <div class="container">
+
+                <h2>Access Your Portal</h2>
+
+                <p class="portal-description">
+                    Select your portal to access the
+                    appropriate healthcare services.
+                </p>
+
+                <div class="feature-grid">
+
+                    <div class="card portal-card">
+                        <h3>Patient Portal</h3>
+
+                        <p>
+                            Register, manage your profile,
+                            find doctors and book appointments.
+                        </p>
+
+                        <a href="/login/patient" class="btn">
+                            Patient Login
+                        </a>
+                    </div>
+
+                    <div class="card portal-card">
+                        <h3>Doctor Portal</h3>
+
+                        <p>
+                            Manage your professional profile
+                            and patient appointments.
+                        </p>
+
+                        <a href="/login/doctor" class="btn">
+                            Doctor Login
+                        </a>
+                    </div>
+
+                    <div class="card portal-card">
+                        <h3>Admin Portal</h3>
+
+                        <p>
+                            Manage doctors, patients
+                            and the overall system.
+                        </p>
+
+                        <a href="/login/admin" class="btn">
+                            Admin Login
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
         </section>
 
     </main>
 
-    <footer id="contact" class="container">
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
 
-        <p>
-            &copy; <span id="current-year"></span>
-            DDDMS. All rights reserved.
-        </p>
+            <p>
+                &copy; <span id="current-year"></span>
+                DDDMS. All rights reserved.
+            </p>
 
+            <p>
+                District Doctor Database Management System
+            </p>
+
+        </div>
     </footer>
 
-    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"
+        defer></script>
 
 </body>
-
 </html>
