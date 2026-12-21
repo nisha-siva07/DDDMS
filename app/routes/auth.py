@@ -126,6 +126,19 @@ def login():
     password = data.get("password", "")
     requested_role = data.get("role", "").strip().lower()
 
+    # Validate requested role
+    if requested_role not in VALID_ROLES:
+
+        message = "Invalid login request."
+
+        if is_json:
+            return jsonify({
+                "status": "error",
+                "message": message
+            }), 400
+
+        return "Invalid login request.", 400
+
     # Validate input
     if not email or not password:
 
@@ -137,8 +150,11 @@ def login():
                 "message": message
             }), 400
 
-        return redirect(url_for("auth.login_page", role=requested_role))
-
+        return render_template(
+            LOGIN_TEMPLATES[requested_role],
+            role=requested_role,
+            error=message
+        ), 400
 
     # Retrieve user
     user = get_user_by_email(email)
@@ -154,18 +170,14 @@ def login():
                 "message": message
             }), 401
 
-        if requested_role in LOGIN_TEMPLATES:
-            return render_template(
-                LOGIN_TEMPLATES[requested_role],
-                role=requested_role,
-                error=message
-            ), 401
-
-        return "Invalid login request.", 400
-
+        return render_template(
+            LOGIN_TEMPLATES[requested_role],
+            role=requested_role,
+            error=message
+        ), 401
 
     # Verify requested role against database role
-    if requested_role and user.role != requested_role:
+    if user.role != requested_role:
 
         message = "Invalid email or password."
 
@@ -175,23 +187,21 @@ def login():
                 "message": message
             }), 401
 
-        if requested_role in LOGIN_TEMPLATES:
-            return render_template(
-                LOGIN_TEMPLATES[requested_role],
-                role=requested_role,
-                error=message
-            ), 401
-
-        return "Invalid login request.", 400
-
+        return render_template(
+            LOGIN_TEMPLATES[requested_role],
+            role=requested_role,
+            error=message
+        ), 401
 
     # Clear previous session
     session.clear()
 
+    # Enable permanent session
+    session.permanent = True
+
     # Store authenticated user information
     session["user_id"] = user.id
     session["user_role"] = user.role
-
 
     # JSON API response
     if is_json:
@@ -206,7 +216,6 @@ def login():
                 "role": user.role
             }
         }), 200
-
 
     # Temporary redirect until dashboards are implemented
     return redirect(url_for("home"))
