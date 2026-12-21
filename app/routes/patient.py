@@ -1,7 +1,6 @@
-
 from flask import Blueprint, jsonify
 
-from app.models import Patient
+from app.services.patient_service import get_patient_by_id
 
 
 patient_bp = Blueprint(
@@ -11,10 +10,11 @@ patient_bp = Blueprint(
 )
 
 
+# Get patient details by ID
 @patient_bp.route("/<int:patient_id>", methods=["GET"])
 def get_patient(patient_id):
 
-    patient = Patient.query.get(patient_id)
+    patient = get_patient_by_id(patient_id)
 
     if not patient:
         return jsonify({
