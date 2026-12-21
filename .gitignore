@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# DDDMS project settings
+.env.*
+!.env.example
+
+# Additional IDE settings
+.idea/
+.vscode/
+
+# Test reports
+htmlcov/
