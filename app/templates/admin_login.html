@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | DDDMS</title>
+
+    <meta name="description"
+        content="Secure administrator login portal for District Doctor Database Management System.">
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/admin.css') }}">
+
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="admin-header">
+
+        <div class="admin-header-container">
+
+            <a href="/" class="admin-logo">
+                DDDMS
+            </a>
+
+            <span class="admin-header-label">
+                SYSTEM ADMINISTRATION
+            </span>
+
+            <a href="/" class="admin-back-link">
+                Back to Home
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- Main Login Section -->
+    <main class="admin-login-container">
+
+        <section class="admin-login-card">
+
+
+            <!-- Admin Heading -->
+            <div class="admin-heading">
+
+                <div class="admin-icon">
+                    <span>⚙</span>
+                </div>
+
+                <span class="admin-label">
+                    ADMINISTRATOR PORTAL
+                </span>
+
+                <h1>Admin Access</h1>
+
+                <p>
+                    Sign in to manage and monitor
+                    the DDDMS platform.
+                </p>
+
+            </div>
+
+
+            <!-- Error Message -->
+            {% if error %}
+
+            <div class="admin-error" role="alert">
+                {{ error }}
+            </div>
+
+            {% endif %}
+
+
+            <!-- Login Form -->
+            <form action="{{ url_for('auth.login') }}"
+                method="POST">
+
+                <input
+                    type="hidden"
+                    name="role"
+                    value="admin">
+
+
+                <div class="admin-form-group">
+
+                    <label for="email">
+                        Administrator Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter administrator email"
+                        autocomplete="username"
+                        required>
+
+                </div>
+
+
+                <div class="admin-form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required>
+
+                </div>
+
+
+                <div class="admin-form-options">
+
+                    <a href="#" class="admin-forgot-link">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+
+                <button type="submit" class="admin-login-button">
+                    Access Administration
+                </button>
+
+            </form>
+
+
+            <!-- Security Notice -->
+            <div class="admin-security">
+
+                <div class="admin-security-divider"></div>
+
+                <div class="security-title">
+                    Restricted Access
+                </div>
+
+                <p>
+                    This portal is exclusively for
+                    authorized administrators.
+                </p>
+
+                <p class="security-warning">
+                    Unauthorized access is prohibited.
+                </p>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="admin-footer">
+
+        <p>
+            &copy; <span id="current-year"></span>
+            DDDMS. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"
+        defer>
+    </script>
+
+</body>
+
+</html>
