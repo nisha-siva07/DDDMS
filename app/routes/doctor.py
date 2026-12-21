@@ -1,7 +1,9 @@
-
 from flask import Blueprint, jsonify
 
-from app.models import Doctor
+from app.services.doctor_service import (
+    get_available_doctors,
+    get_doctor_by_id
+)
 
 
 doctor_bp = Blueprint(
@@ -11,12 +13,11 @@ doctor_bp = Blueprint(
 )
 
 
+# Get all available doctors
 @doctor_bp.route("/", methods=["GET"])
 def get_doctors():
 
-    doctors = Doctor.query.filter_by(
-        is_available=True
-    ).all()
+    doctors = get_available_doctors()
 
     result = []
 
@@ -38,13 +39,11 @@ def get_doctors():
     }), 200
 
 
+# Get doctor details by ID
 @doctor_bp.route("/<int:doctor_id>", methods=["GET"])
 def get_doctor(doctor_id):
 
-    doctor = Doctor.query.filter_by(
-        id=doctor_id,
-        is_available=True
-    ).first()
+    doctor = get_doctor_by_id(doctor_id)
 
     if not doctor:
         return jsonify({
