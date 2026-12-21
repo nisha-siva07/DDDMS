@@ -1,6 +1,7 @@
 from flask import Blueprint, jsonify
 
 from app.models import Doctor, Review
+from app.services.review_service import get_doctor_rating
 
 
 review_bp = Blueprint(
@@ -30,6 +31,8 @@ def get_doctor_reviews(doctor_id):
         Review.created_at.desc()
     ).all()
 
+    rating_summary = get_doctor_rating(doctor_id)
+
     result = []
 
     for review in reviews:
@@ -43,6 +46,7 @@ def get_doctor_reviews(doctor_id):
     return jsonify({
         "status": "success",
         "doctor_id": doctor_id,
+        "rating_summary": rating_summary,
         "count": len(result),
         "reviews": result
     }), 200
