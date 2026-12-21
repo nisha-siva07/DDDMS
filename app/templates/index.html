@@ -23,6 +23,7 @@
     <header>
         <div class="container">
             <nav>
+
                 <a href="/" class="logo">DDDMS</a>
 
                 <div class="navigation">
@@ -38,15 +39,19 @@
                     aria-expanded="false">
                     ☰
                 </button>
+
             </nav>
         </div>
     </header>
+
 
     <main>
 
         <!-- Hero Section -->
         <section class="hero">
+
             <div class="container">
+
                 <div class="hero-content">
 
                     <h1>
@@ -66,11 +71,15 @@
                     </a>
 
                 </div>
+
             </div>
+
         </section>
+
 
         <!-- About Section -->
         <section id="about">
+
             <div class="container">
 
                 <h2>About DDDMS</h2>
@@ -85,10 +94,13 @@
                 </p>
 
             </div>
+
         </section>
+
 
         <!-- Features Section -->
         <section id="features">
+
             <div class="container">
 
                 <h2>Our Features</h2>
@@ -96,46 +108,64 @@
                 <div class="feature-grid">
 
                     <div class="card">
+
                         <h3>Doctor Management</h3>
+
                         <p>
                             Organize doctor profiles,
                             qualifications, availability
                             and specializations.
                         </p>
+
                     </div>
 
+
                     <div class="card">
+
                         <h3>Patient Management</h3>
+
                         <p>
                             Maintain patient profiles
                             and personal information
                             securely.
                         </p>
+
                     </div>
 
+
                     <div class="card">
+
                         <h3>Appointment Scheduling</h3>
+
                         <p>
                             Book and manage appointments
                             between patients and doctors.
                         </p>
+
                     </div>
 
+
                     <div class="card">
+
                         <h3>Review Management</h3>
+
                         <p>
                             Collect patient feedback
                             and maintain doctor ratings.
                         </p>
+
                     </div>
 
                 </div>
 
             </div>
+
         </section>
+
 
         <!-- Portal Section -->
         <section id="portals">
+
             <div class="container">
 
                 <h2>Access Your Portal</h2>
@@ -147,7 +177,10 @@
 
                 <div class="feature-grid">
 
+
+                    <!-- Patient Portal -->
                     <div class="card portal-card">
+
                         <h3>Patient Portal</h3>
 
                         <p>
@@ -155,12 +188,17 @@
                             find doctors and book appointments.
                         </p>
 
-                        <a href="/login/patient" class="btn">
+                        <a href="{{ url_for('auth.login_page', role='patient') }}"
+                            class="btn">
                             Patient Login
                         </a>
+
                     </div>
 
+
+                    <!-- Doctor Portal -->
                     <div class="card portal-card">
+
                         <h3>Doctor Portal</h3>
 
                         <p>
@@ -168,12 +206,17 @@
                             and patient appointments.
                         </p>
 
-                        <a href="/login/doctor" class="btn">
+                        <a href="{{ url_for('auth.login_page', role='doctor') }}"
+                            class="btn">
                             Doctor Login
                         </a>
+
                     </div>
 
+
+                    <!-- Admin Portal -->
                     <div class="card portal-card">
+
                         <h3>Admin Portal</h3>
 
                         <p>
@@ -181,20 +224,25 @@
                             and the overall system.
                         </p>
 
-                        <a href="/login/admin" class="btn">
+                        <a href="{{ url_for('auth.login_page', role='admin') }}"
+                            class="btn">
                             Admin Login
                         </a>
+
                     </div>
 
                 </div>
 
             </div>
+
         </section>
 
     </main>
 
+
     <!-- Footer -->
     <footer id="contact">
+
         <div class="container">
 
             <p>
@@ -207,11 +255,14 @@
             </p>
 
         </div>
+
     </footer>
+
 
     <!-- JavaScript -->
     <script src="{{ url_for('static', filename='js/script.js') }}"
         defer></script>
 
 </body>
+
 </html>
