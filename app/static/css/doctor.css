@@ -1,0 +1,295 @@
+
+/* ========================================
+   DDDMS - DOCTOR LOGIN STYLES
+======================================== */
+
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --doctor-primary: #0f766e;
+    --doctor-dark: #115e59;
+    --doctor-light: #ccfbf1;
+    --doctor-background: #f0fdfa;
+    --doctor-surface: #ffffff;
+    --doctor-text: #134e4a;
+    --doctor-muted: #64748b;
+    --doctor-border: #ccfbf1;
+    --doctor-danger: #dc2626;
+}
+
+/* Body */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--doctor-background);
+    color: var(--doctor-text);
+}
+
+/* Header */
+.doctor-header {
+    background: var(--doctor-surface);
+    border-bottom: 1px solid var(--doctor-border);
+    padding: 18px 5%;
+}
+
+.header-container {
+    max-width: 1250px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.doctor-logo {
+    color: var(--doctor-primary);
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+.header-label {
+    color: var(--doctor-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.back-link {
+    color: var(--doctor-primary);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: var(--doctor-dark);
+}
+
+/* Login Container */
+.doctor-login-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 20px;
+}
+
+/* Login Card */
+.doctor-login-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 42px 38px;
+    background: var(--doctor-surface);
+    border: 1px solid var(--doctor-border);
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(15, 118, 110, 0.08);
+}
+
+/* Doctor Heading */
+.doctor-heading {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.doctor-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    border-radius: 16px;
+    background: var(--doctor-light);
+    color: var(--doctor-primary);
+    font-size: 42px;
+    font-weight: 400;
+}
+
+.doctor-label {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: var(--doctor-primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.doctor-heading h1 {
+    margin-bottom: 12px;
+    color: var(--doctor-text);
+    font-size: 29px;
+}
+
+.doctor-heading p {
+    color: var(--doctor-muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Form */
+.doctor-form-group {
+    margin-bottom: 23px;
+}
+
+.doctor-form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--doctor-text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.doctor-form-group input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    background: #f8fffe;
+    color: var(--doctor-text);
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.doctor-form-group input:focus {
+    border-color: var(--doctor-primary);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+
+.doctor-form-group input::placeholder {
+    color: #94a3b8;
+}
+
+/* Form Options */
+.doctor-form-options {
+    display: flex;
+    justify-content: flex-end;
+    margin: 2px 0 25px;
+}
+
+.doctor-forgot-link {
+    color: var(--doctor-primary);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.doctor-forgot-link:hover {
+    text-decoration: underline;
+}
+
+/* Login Button */
+.doctor-login-button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background: var(--doctor-primary);
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.doctor-login-button:hover {
+    background: var(--doctor-dark);
+    transform: translateY(-2px);
+}
+
+.doctor-login-button:active {
+    transform: translateY(0);
+}
+
+/* Error Message */
+.doctor-error {
+    margin-bottom: 20px;
+    padding: 12px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: var(--doctor-danger);
+    font-size: 13px;
+}
+
+/* Information */
+.doctor-information {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.information-divider {
+    height: 1px;
+    margin-bottom: 20px;
+    background: var(--doctor-border);
+}
+
+.doctor-information p {
+    color: var(--doctor-text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.doctor-information .security-text {
+    margin-top: 8px;
+    color: var(--doctor-muted);
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+/* Footer */
+.doctor-footer {
+    padding: 20px;
+    background: var(--doctor-surface);
+    border-top: 1px solid var(--doctor-border);
+    text-align: center;
+}
+
+.doctor-footer p {
+    color: var(--doctor-muted);
+    font-size: 12px;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+
+    .doctor-header {
+        padding: 16px 20px;
+    }
+
+    .header-container {
+        gap: 12px;
+    }
+
+    .doctor-logo {
+        font-size: 23px;
+    }
+
+    .header-label {
+        display: none;
+    }
+
+    .doctor-login-container {
+        padding: 35px 16px;
+    }
+
+    .doctor-login-card {
+        padding: 32px 22px;
+    }
+
+    .doctor-heading h1 {
+        font-size: 25px;
+    }
+
+}
