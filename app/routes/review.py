@@ -1,3 +1,4 @@
+
 from flask import Blueprint, jsonify
 
 from app.models import Doctor, Review
@@ -12,7 +13,10 @@ review_bp = Blueprint(
 
 
 # Get all reviews for a doctor
-@review_bp.route("/doctor/<int:doctor_id>", methods=["GET"])
+@review_bp.route(
+    "/doctor/<int:doctor_id>",
+    methods=["GET"]
+)
 def get_doctor_reviews(doctor_id):
 
     doctor = Doctor.query.filter_by(
@@ -40,13 +44,16 @@ def get_doctor_reviews(doctor_id):
             "id": review.id,
             "rating": review.rating,
             "comment": review.comment,
-            "created_at": review.created_at.isoformat()
+            "created_at": (
+                review.created_at.isoformat()
+                if review.created_at else None
+            )
         })
 
     return jsonify({
         "status": "success",
         "doctor_id": doctor_id,
-        "rating_summary": rating_summary,
+        "rating_summary": rating_summary or {},
         "count": len(result),
         "reviews": result
     }), 200
