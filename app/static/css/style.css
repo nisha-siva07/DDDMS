@@ -1,6 +1,6 @@
 
 /* =========================================
-   DDDMS - Professional Homepage Stylesheet
+   DDDMS - Professional Main Stylesheet
    District Doctor Database Management System
 ========================================= */
 
@@ -8,7 +8,7 @@
 
 :root {
     --primary-color: #2563eb;
-    --primary-dark: #1d4ed8;
+    --primary-dark: #1e40af;
     --primary-light: #dbeafe;
 
     --secondary-color: #0f172a;
@@ -24,11 +24,10 @@
     --shadow: 0 8px 25px rgba(15, 23, 42, 0.07);
     --shadow-hover: 0 15px 35px rgba(37, 99, 235, 0.13);
 
-    --radius: 14px;
     --transition: all 0.3s ease;
 }
 
-/* ---------- Reset ---------- */
+/* ---------- Global Styles ---------- */
 
 * {
     margin: 0;
@@ -46,13 +45,12 @@ body {
     background: var(--background-color);
     color: var(--text-color);
     line-height: 1.7;
-    overflow-x: hidden;
 }
 
 .container {
     width: 90%;
     max-width: 1200px;
-    margin: 0 auto;
+    margin: auto;
 }
 
 a {
@@ -62,66 +60,75 @@ a {
 }
 
 button {
-    font-family: inherit;
     cursor: pointer;
+    font-family: inherit;
 }
 
-button:focus-visible,
-a:focus-visible {
-    outline: 3px solid #93c5fd;
-    outline-offset: 4px;
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
 }
 
-/* ---------- Header ---------- */
+:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.45);
+    outline-offset: 3px;
+}
+
+/* ---------- Header & Navigation ---------- */
 
 header {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background: var(--surface-color);
+
+    background: rgba(255, 255, 255, 0.97);
     border-bottom: 1px solid var(--border-color);
-    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
 }
 
 nav {
     min-height: 72px;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
 }
 
+nav h1,
 .logo {
     color: var(--primary-color);
-    font-size: 27px;
+    font-size: 25px;
     font-weight: 800;
-    letter-spacing: 1px;
-}
-
-.logo:hover {
-    color: var(--primary-dark);
+    letter-spacing: -0.5px;
 }
 
 .navigation {
     display: flex;
     align-items: center;
     gap: 30px;
+    list-style: none;
 }
 
 .navigation a {
+    position: relative;
     color: var(--text-color);
     font-size: 15px;
     font-weight: 600;
-    position: relative;
+    padding: 8px 0;
 }
 
 .navigation a::after {
     content: "";
+
     position: absolute;
     left: 0;
-    bottom: -7px;
+    bottom: 0;
+
     width: 0;
     height: 2px;
+
     background: var(--primary-color);
     transition: var(--transition);
 }
@@ -136,20 +143,23 @@ nav {
 
 .menu-toggle {
     display: none;
+
     border: none;
     background: transparent;
-    color: var(--secondary-color);
-    font-size: 27px;
-    padding: 5px 10px;
+
+    color: var(--text-color);
+    font-size: 26px;
 }
 
 /* ---------- Hero Section ---------- */
 
 .hero {
-    min-height: 510px;
-    padding: 110px 0;
+    min-height: 480px;
+    padding: 100px 0;
+
     display: flex;
     align-items: center;
+
     text-align: center;
 
     background:
@@ -167,52 +177,54 @@ nav {
 }
 
 .hero-content {
-    max-width: 900px;
-    margin: 0 auto;
+    max-width: 950px;
+    margin: auto;
     animation: fadeIn 0.8s ease;
 }
 
 .hero h1 {
     max-width: 850px;
-    margin: 0 auto 22px;
+    margin: 0 auto 20px;
+
     color: var(--secondary-color);
-    font-size: clamp(34px, 5vw, 54px);
-    font-weight: 800;
+
+    font-size: clamp(32px, 5vw, 52px);
     line-height: 1.2;
+    letter-spacing: -1px;
 }
 
 .hero p {
     max-width: 750px;
-    margin: 0 auto 32px;
+    margin: 0 auto 30px;
+
     color: var(--muted-color);
-    font-size: 18px;
+    font-size: 17px;
 }
 
 /* ---------- Buttons ---------- */
 
 .btn {
     display: inline-block;
-    padding: 13px 28px;
 
-    border: 2px solid var(--primary-color);
-    border-radius: 9px;
+    padding: 13px 26px;
+
+    border: none;
+    border-radius: 8px;
 
     background: var(--primary-color);
     color: #ffffff;
 
     font-size: 15px;
     font-weight: 700;
-    text-align: center;
 
     transition: var(--transition);
 }
 
 .btn:hover {
     background: var(--primary-dark);
-    border-color: var(--primary-dark);
     color: #ffffff;
 
-    transform: translateY(-3px);
+    transform: translateY(-2px);
     box-shadow: var(--shadow-hover);
 }
 
@@ -223,15 +235,16 @@ nav {
 /* ---------- Common Sections ---------- */
 
 section {
-    padding: 80px 0;
+    padding: 75px 0;
 }
 
 section h2 {
     margin-bottom: 20px;
 
     color: var(--secondary-color);
-    font-size: 34px;
-    font-weight: 800;
+
+    font-size: 32px;
+    line-height: 1.3;
     text-align: center;
 }
 
@@ -239,20 +252,17 @@ section p {
     color: var(--muted-color);
 }
 
-/* ---------- About Section ---------- */
-
 #about {
-    background: var(--surface-color);
     text-align: center;
 }
 
 #about p {
     max-width: 850px;
-    margin: 0 auto;
+    margin: auto;
     font-size: 16px;
 }
 
-/* ---------- Features Section ---------- */
+/* ---------- Feature Section ---------- */
 
 #features {
     background: #f1f5f9;
@@ -260,35 +270,39 @@ section p {
 
 .feature-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, 1fr);
+
     gap: 25px;
-    margin-top: 40px;
+    margin-top: 35px;
 }
 
 /* ---------- Cards ---------- */
 
 .card {
-    padding: 32px;
+    padding: 30px;
 
     background: var(--surface-color);
+
     border: 1px solid var(--border-color);
-    border-radius: var(--radius);
+    border-radius: 12px;
 
     box-shadow: var(--shadow);
+
     transition: var(--transition);
 }
 
 .card:hover {
     transform: translateY(-6px);
+
     border-color: #93c5fd;
     box-shadow: var(--shadow-hover);
 }
 
 .card h3 {
-    margin-bottom: 13px;
+    margin-bottom: 12px;
+
     color: var(--primary-color);
-    font-size: 21px;
-    font-weight: 700;
+    font-size: 20px;
 }
 
 .card p {
@@ -299,57 +313,44 @@ section p {
 /* ---------- Portal Section ---------- */
 
 #portals {
-    background: var(--surface-color);
-    text-align: center;
+    background: var(--background-color);
 }
 
 .portal-description {
-    max-width: 700px;
+    max-width: 650px;
     margin: 0 auto;
+
+    text-align: center;
 }
 
 .portal-card {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 15px;
-}
-
-.portal-card h3 {
-    font-size: 23px;
-}
-
-.portal-card p {
-    flex-grow: 1;
+    align-items: flex-start;
 }
 
 .portal-card .btn {
-    margin-top: 10px;
-    min-width: 150px;
+    margin-top: 20px;
 }
 
 /* ---------- Footer ---------- */
 
 footer {
-    padding: 35px 0;
+    padding: 30px 0;
+
     background: var(--secondary-color);
     color: #ffffff;
+
     text-align: center;
 }
 
 footer p {
-    margin: 5px 0;
     color: #cbd5e1;
     font-size: 14px;
 }
 
-footer a {
-    color: #93c5fd;
-}
-
-footer a:hover {
-    color: #ffffff;
+footer p + p {
+    margin-top: 5px;
 }
 
 /* ---------- Animations ---------- */
@@ -357,7 +358,7 @@ footer a:hover {
 @keyframes fadeIn {
     from {
         opacity: 0;
-        transform: translateY(20px);
+        transform: translateY(15px);
     }
 
     to {
@@ -366,45 +367,16 @@ footer a:hover {
     }
 }
 
-/* ---------- Tablet Design ---------- */
+/* ---------- Responsive Design ---------- */
 
-@media (max-width: 900px) {
+@media (max-width: 768px) {
 
     .container {
         width: 92%;
     }
 
-    .navigation {
-        gap: 18px;
-    }
-
-    .navigation a {
-        font-size: 14px;
-    }
-
-    .hero {
-        min-height: 450px;
-    }
-
-    .hero h1 {
-        font-size: 42px;
-    }
-
-    section {
-        padding: 65px 0;
-    }
-}
-
-/* ---------- Mobile Design ---------- */
-
-@media (max-width: 768px) {
-
     nav {
         min-height: 65px;
-    }
-
-    .logo {
-        font-size: 24px;
     }
 
     .menu-toggle {
@@ -419,91 +391,65 @@ footer a:hover {
         left: 0;
 
         width: 100%;
-        padding: 22px;
+        padding: 20px;
 
         background: var(--surface-color);
+
         border-bottom: 1px solid var(--border-color);
         box-shadow: var(--shadow);
 
         flex-direction: column;
         align-items: flex-start;
-        gap: 20px;
+        gap: 18px;
     }
 
     .navigation.active {
         display: flex;
     }
 
-    .navigation a {
-        font-size: 16px;
-    }
-
-    .navigation a::after {
-        display: none;
-    }
-
     .hero {
         min-height: 400px;
-        padding: 75px 0;
+        padding: 70px 0;
     }
 
     .hero h1 {
-        font-size: 36px;
-    }
-
-    .hero p {
-        font-size: 16px;
-    }
-
-    section {
-        padding: 60px 0;
-    }
-
-    section h2 {
-        font-size: 29px;
-    }
-
-    .feature-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
-    .card {
-        padding: 26px;
-    }
-}
-
-/* ---------- Small Mobile Design ---------- */
-
-@media (max-width: 400px) {
-
-    .container {
-        width: 92%;
-    }
-
-    .hero {
-        padding: 60px 0;
-    }
-
-    .hero h1 {
-        font-size: 30px;
+        font-size: clamp(30px, 7vw, 42px);
     }
 
     .hero p {
         font-size: 15px;
     }
 
-    .btn {
-        padding: 11px 21px;
-        font-size: 14px;
+    section {
+        padding: 55px 0;
     }
 
     section h2 {
-        font-size: 26px;
+        font-size: 27px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
     }
 
     .card {
-        padding: 22px;
+        padding: 24px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .btn {
+        padding: 11px 20px;
+    }
+
+    section h2 {
+        font-size: 25px;
     }
 }
 
